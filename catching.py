@@ -22,4 +22,5 @@ def attempt_catch(wild_pokemon, ball_type="poke-ball"):
     Returns a tuple of: (caught: bool, shakes: int)
     where shakes is an integer between 0 and 3. A successful catch always has 3 shakes.
     """
+    
     pass

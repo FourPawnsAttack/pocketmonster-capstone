@@ -69,8 +69,8 @@ python3 download_sprites.py
 
 ### 4. Start the Server
 ```bash
-python3 app.py
-```
+
+```python3 app.py
 Open your browser at **`http://localhost:5000`**.
 
 ---
