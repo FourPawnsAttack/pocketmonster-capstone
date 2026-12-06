@@ -23,4 +23,21 @@ def attempt_catch(wild_pokemon, ball_type="poke-ball"):
     where shakes is an integer between 0 and 3. A successful catch always has 3 shakes.
     """
     
+    max_hp = max(1, getattr(wild_pokemon, 'max_hp', 50))
+    missing_hp_percentage = (max_hp - wild_pokemon.hp) / max_hp
+    base_chance= 0.30 + (0.60 * missing_hp_percentage)
+    total_chance= min(0.95,base_chance * BALL_MODIFIERS.get(ball_type,1.0))
+    
+    roll = random.random()
+    if roll < total_chance:
+        return True,3
+    else:
+        if roll <  total_chance + 0.15:
+            return False,2
+        elif roll < total_chance + 0.35:
+            return False,1
+        else:
+            return False,0
+
+    
     pass
