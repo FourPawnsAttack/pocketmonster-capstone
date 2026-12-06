@@ -19,7 +19,16 @@ class Pokemon:
         Initializes a new Pokemon object with its stats, moves, and sprites.
         The Pokemon starts with full HP (current hp equals max_hp), level (default 5), and exp (0).
         """
-        pass
+        self.name = name # Pokemon("Pikachu") -> Pikachu
+        self.poke_type = poke_type
+        self.max_hp = max_hp
+        self.attack = attack
+        self.defense = defense
+        self.moves = moves
+        self.front_sprite = front_sprite
+        self.back_sprite = back_sprite
+        self.level = level         
+        self.hp = max_hp
 
     def take_damage(self, amount):
         """
@@ -27,7 +36,16 @@ class Pokemon:
         Current HP should not drop below 0.
         Returns the updated current HP.
         """
-        pass
+        if amount <= 0:
+            return self.hp
+        
+        self.hp = self.hp - amount
+        
+        if self.hp < 0:
+            self.hp = 0
+        
+        return self.hp
+         
 
     def heal(self, amount):
         """
@@ -35,14 +53,28 @@ class Pokemon:
         Current HP cannot exceed max_hp.
         Returns the updated current HP.
         """
-        pass
+        if amount > 0 :
+            self.hp = self.hp + amount
+
+        if self.hp >= self.max_hp:
+            self.hp = self.max_hp
+        return self.hp
+        
+
 
     def is_fainted(self):
         """
         Checks whether the Pokemon has fainted.
         Returns True if current HP is 0 or less, otherwise returns False.
+
+        
         """
-        pass
+        if self.hp <= 0 :
+            return True
+        else:
+            return False
+        
+    
 
     def gain_exp(self, amount):
         """
